@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-primary-purple: #7C3AED;
+  --color-secondary-purple: #A855F7;
+  --color-lavender: #E9D5FF;
+  --color-bg-soft: #F8F7FC;
+  --color-soft-black: #111111;
+  --color-text-gray: #6B7280;
+  
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg-soft)] text-[var(--color-soft-black)] font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-[rgba(124,58,237,0.12)] shadow-sm;
+  }
+  
+  .purple-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .purple-glow::after {
+    content: '';
+    @apply absolute -inset-[100%] bg-radial from-[var(--color-primary-purple)]/10 to-transparent pointer-events-none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-lavender/30 rounded-full hover:bg-lavender/50 transition-colors;
+}
