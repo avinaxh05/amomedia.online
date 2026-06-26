@@ -1,0 +1,6 @@
+{
+  "name": "AMO - AI Healthcare Authority Engine",
+  "description": "Premium AI-powered growth platform for elite healthcare specialists and clinics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
