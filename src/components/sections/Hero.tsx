@@ -59,7 +59,13 @@ export default function Hero() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center gap-4 mb-12">
-            <Button size="xl" variant="primary">
+            <Button 
+              size="xl" 
+              variant="primary"
+              href="https://calendly.com/avinaxh05/ai-clone-walkthrough"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Book Strategy Call
             </Button>
             <Button size="xl" variant="secondary" icon={<Play className="w-5 h-5 fill-primary-purple" />}>

@@ -1,15 +1,19 @@
 import { motion } from 'motion/react';
 import { cn } from '@/src/lib/utils';
-import React, { ReactNode, ButtonHTMLAttributes } from 'react';
+import React, { ReactNode } from 'react';
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   size?: 'sm' | 'md' | 'lg' | 'xl';
   children: ReactNode;
   icon?: ReactNode;
   className?: string;
   type?: 'button' | 'submit' | 'reset';
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  href?: string;
+  target?: string;
+  rel?: string;
+  disabled?: boolean;
 }
 
 export default function Button({
@@ -18,6 +22,12 @@ export default function Button({
   className,
   children,
   icon,
+  href,
+  target,
+  rel,
+  onClick,
+  type = 'button',
+  disabled,
   ...props
 }: ButtonProps) {
   const variants = {
@@ -34,16 +44,40 @@ export default function Button({
     xl: 'px-10 py-5 text-xl font-semibold tracking-tight',
   };
 
+  const baseClasses = cn(
+    'relative inline-flex items-center justify-center rounded-2xl transition-all duration-300 gap-2 cursor-pointer',
+    variants[variant],
+    sizes[size],
+    disabled && 'opacity-50 cursor-not-allowed pointer-events-none',
+    className
+  );
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        target={target}
+        rel={rel}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        className={baseClasses}
+        onClick={onClick as any}
+        {...(props as any)}
+      >
+        {children}
+        {icon && <span className="transition-transform duration-300 group-hover:translate-x-1">{icon}</span>}
+      </motion.a>
+    );
+  }
+
   return (
     <motion.button
+      type={type}
+      disabled={disabled}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
-      className={cn(
-        'relative inline-flex items-center justify-center rounded-2xl transition-all duration-300 gap-2 cursor-pointer',
-        variants[variant],
-        sizes[size],
-        className
-      )}
+      className={baseClasses}
+      onClick={onClick}
       {...props}
     >
       {children}

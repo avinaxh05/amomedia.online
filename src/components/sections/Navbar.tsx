@@ -27,7 +27,13 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          <Button variant="primary" size="sm">
+          <Button 
+            variant="primary" 
+            size="sm"
+            href="https://calendly.com/avinaxh05/ai-clone-walkthrough"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Book Call
           </Button>
         </div>

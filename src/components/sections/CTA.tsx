@@ -53,7 +53,14 @@ export default function CTA() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Button size="xl" variant="primary" className="py-6 px-12 group">
+            <Button 
+              size="xl" 
+              variant="primary" 
+              className="py-6 px-12 group"
+              href="https://calendly.com/avinaxh05/ai-clone-walkthrough"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
                Apply For Private Access
                <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
             </Button>
